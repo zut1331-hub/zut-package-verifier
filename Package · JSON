@@ -1,0 +1,61 @@
+{
+  "name": "zut-package-verifier",
+  "displayName": "ZUT Package Verifier",
+  "description": "Underlines hallucinated or unverified package imports in Python and JavaScript/TypeScript, checked against ZUT's Anti-Hallucination Verifier (free Agent token, connected with one command - no payment or commercial key).",
+  "version": "0.1.0",
+  "publisher": "zut1331",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Linters", "Other"],
+  "activationEvents": [
+    "onLanguage:python",
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescriptreact"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "zutVerifier.verifyCurrentFile",
+        "title": "ZUT: Verify imports in this file"
+      },
+      {
+        "command": "zutVerifier.clearCache",
+        "title": "ZUT: Clear verified-package cache"
+      },
+      {
+        "command": "zutVerifier.connect",
+        "title": "ZUT: Connect (get a free Agent token)"
+      },
+      {
+        "command": "zutVerifier.disconnect",
+        "title": "ZUT: Disconnect (remove stored token)"
+      }
+    ],
+    "configuration": {
+      "title": "ZUT Package Verifier",
+      "properties": {
+        "zutVerifier.debounceMs": {
+          "type": "number",
+          "default": 1500,
+          "description": "How long to wait after you stop typing before re-checking imports."
+        },
+        "zutVerifier.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable automatic checking on save and after edits."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p ./",
+    "vscode:prepublish": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.6.3"
+  }
+}
