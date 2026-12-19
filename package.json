@@ -4,6 +4,11 @@
   "description": "Underlines hallucinated or unverified package imports in Python and JavaScript/TypeScript, checked against ZUT's Anti-Hallucination Verifier (free Agent token, connected with one command - no payment or commercial key).",
   "version": "0.1.0",
   "publisher": "zut1331",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zut1331-hub/zut-package-verifier"
+  },
   "engines": { "vscode": "^1.85.0" },
   "categories": ["Linters", "Other"],
   "activationEvents": [
